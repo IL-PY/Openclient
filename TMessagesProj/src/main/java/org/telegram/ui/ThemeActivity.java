@@ -206,6 +206,8 @@ public class ThemeActivity extends BaseFragment implements NotificationCenter.No
     private int themeListRow2;
     private int themeAccentListRow;
     private int themeInfoRow;
+    private int md3ThemeHeaderRow;
+    private int md3ThemeRow;
     private int chatBlurRow;
     @Keep
     private int pauseOnRecordRow;
@@ -553,6 +555,8 @@ public class ThemeActivity extends BaseFragment implements NotificationCenter.No
         themeListRow2 = -1;
         themeAccentListRow = -1;
         themeInfoRow = -1;
+        md3ThemeHeaderRow = -1;
+        md3ThemeRow = -1;
         preferedHeaderRow = -1;
         automaticHeaderRow = -1;
         automaticBrightnessRow = -1;
@@ -662,6 +666,9 @@ public class ThemeActivity extends BaseFragment implements NotificationCenter.No
 
             themeListRow2 = rowCount++;
             themeInfoRow = rowCount++;
+
+            md3ThemeHeaderRow = rowCount++;
+            md3ThemeRow = rowCount++;
 
             bubbleRadiusHeaderRow = rowCount++;
             bubbleRadiusRow = rowCount++;
@@ -1117,6 +1124,16 @@ public class ThemeActivity extends BaseFragment implements NotificationCenter.No
                 presentFragment(new WallpapersListActivity(WallpapersListActivity.TYPE_ALL));
             } else if (position == changeUserColor) {
                 presentFragment(new PeerColorActivity(0).setOnApplied(this));
+            } else if (position == md3ThemeRow) {
+                boolean enabled = !Theme.isMd3ThemeEnabled();
+                Theme.setMd3ThemeEnabled(enabled);
+                if (view instanceof TextCheckCell) {
+                    ((TextCheckCell) view).setChecked(enabled);
+                }
+                Theme.ThemeInfo activeTheme = Theme.getActiveTheme();
+                boolean night = Theme.isCurrentThemeNight();
+                Theme.refreshThemeColors();
+                NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.needSetDayNightTheme, activeTheme, night, null, -1);
             } else if (position == sendByEnterRow) {
                 SharedPreferences preferences = MessagesController.getGlobalMainSettings();
                 boolean send = preferences.getBoolean("send_by_enter", false);
@@ -2570,6 +2587,8 @@ public class ThemeActivity extends BaseFragment implements NotificationCenter.No
                         } else {
                             headerCell.setText(getString("ColorTheme", R.string.ColorTheme));
                         }
+                    } else if (position == md3ThemeHeaderRow) {
+                        headerCell.setText(getString("MaterialDesign3Header", R.string.MaterialDesign3Header));
                     } else if (position == textSizeHeaderRow) {
                         headerCell.setText(getString("TextSizeHeader", R.string.TextSizeHeader));
                     } else if (position == chatListHeaderRow) {
@@ -2620,6 +2639,8 @@ public class ThemeActivity extends BaseFragment implements NotificationCenter.No
                         textCheckCell.setTextAndValueAndCheck(getString(R.string.ShowSensitiveContent), getString(R.string.ShowSensitiveContentInfo), getMessagesController().showSensitiveContent(), true, true);
                     } else if (position == chatBlurRow) {
                         textCheckCell.setTextAndCheck(getString("BlurInChat", R.string.BlurInChat), SharedConfig.chatBlurEnabled(), true);
+                    } else if (position == md3ThemeRow) {
+                        textCheckCell.setTextAndValueAndCheck(getString("MaterialDesign3", R.string.MaterialDesign3), getString("MaterialDesign3Info", R.string.MaterialDesign3Info), Theme.isMd3ThemeEnabled(), true, false);
                     }
                     break;
                 }
@@ -2747,13 +2768,14 @@ public class ThemeActivity extends BaseFragment implements NotificationCenter.No
                     position == settingsRow || position == themeHeaderRow || position == textSizeHeaderRow ||
                     position == chatListHeaderRow || position == bubbleRadiusHeaderRow || position == swipeGestureHeaderRow ||
                     position == selectThemeHeaderRow || position == appIconHeaderRow || position == mediaSoundHeaderRow ||
-                    position == otherHeaderRow) {
+                    position == otherHeaderRow || position == md3ThemeHeaderRow) {
                 return TYPE_HEADER;
             } else if (position == automaticBrightnessRow) {
                 return TYPE_BRIGHTNESS;
             } else if (position == scheduleLocationRow || position == sendByEnterRow ||
                     position == raiseToSpeakRow || position == raiseToListenRow || position == pauseOnRecordRow ||
-                    position == directShareRow || position == chatBlurRow || position == pauseOnMediaRow || position == nextMediaTapRow || position == sensitiveContentRow) {
+                    position == directShareRow || position == chatBlurRow || position == pauseOnMediaRow || position == nextMediaTapRow || position == sensitiveContentRow ||
+                    position == md3ThemeRow) {
                 return TYPE_TEXT_CHECK;
             } else if (position == textSizeRow) {
                 return TYPE_TEXT_SIZE;
