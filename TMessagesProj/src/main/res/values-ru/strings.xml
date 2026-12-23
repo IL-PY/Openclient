@@ -263,4 +263,7 @@
     <string name="RemindTodayAt">\'Отправить сегодня в\' HH:mm</string>
     <string name="RemindDayAt">\'Отправить\' d MMM \'в\' HH:mm</string>
     <string name="RemindDayYearAt">\'Напомнить\' d MMM yyyy \'в\' HH:mm</string>
+    <string name="MaterialDesign3Header">Material Design 3</string>
+    <string name="MaterialDesign3">Material Design 3</string>
+    <string name="MaterialDesign3Info">Цветовая система Material You на основе текущего акцента: тональные поверхности, ролевые цвета текста и контейнеров бабблов. Выключите, чтобы вернуться к классической теме.</string>
 </resources>

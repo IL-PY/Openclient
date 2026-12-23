@@ -129,6 +129,8 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.RoundVideoProgressShadow;
 import org.telegram.ui.ThemeActivity;
 import org.telegram.ui.ThemePreviewActivity;
+import org.telegram.ui.md3.Md3ColorScheme;
+import org.telegram.ui.md3.Md3Theme;
 
 import java.io.File;
 import java.io.FileInputStream;
@@ -6079,6 +6081,7 @@ public class Theme {
         if (accent != null) {
             shouldDrawGradientIcons = accent.fillAccentColors(currentColorsNoAccent, currentColors);
         }
+        applyMd3Colors();
         applyCalculatedTableColors(currentColorsNoAccent, currentColors, currentTheme.isDark());
         applyCalculatedArticleCodeColors(currentColorsNoAccent, currentColors, currentTheme.isDark());
         if (!messages) {
@@ -6091,6 +6094,55 @@ public class Theme {
         applyChatTheme(false, bg);
         boolean checkNavigationBarColor = !hasPreviousTheme;
         AndroidUtilities.runOnUIThread(() -> NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.didSetNewTheme, false, checkNavigationBarColor));
+    }
+
+    private static Boolean md3ThemeEnabled;
+
+    public static boolean isMd3ThemeEnabled() {
+        if (md3ThemeEnabled == null) {
+            md3ThemeEnabled = MessagesController.getGlobalMainSettings().getBoolean(Md3Theme.PREF_KEY, false);
+            Md3Theme.setEnabled(md3ThemeEnabled);
+        }
+        return md3ThemeEnabled;
+    }
+
+    /**
+     * Enables or disables the Material Design 3 skin and persists the choice. Colors are rebuilt
+     * on the next {@link #refreshThemeColors(boolean, boolean)} call, which the caller drives
+     * together with a {@code needSetDayNightTheme} broadcast so every fragment repaints.
+     */
+    public static void setMd3ThemeEnabled(boolean enabled) {
+        md3ThemeEnabled = enabled;
+        Md3Theme.setEnabled(enabled);
+        MessagesController.getGlobalMainSettings()
+            .edit()
+            .putBoolean(Md3Theme.PREF_KEY, enabled)
+            .apply();
+    }
+
+    /**
+     * Rebuilds the MD3 override table from the active accent and the current day/night mode, then
+     * folds it into {@code currentColors} for everything derived from bubble colors.
+     */
+    private static void applyMd3Colors() {
+        if (currentTheme == null || !isMd3ThemeEnabled()) {
+            Md3Theme.setEnabled(false);
+            return;
+        }
+        final int seed = currentTheme.accentBaseColor != 0 ? currentTheme.accentBaseColor : ThemeColors.TELEGRAM_COLOR;
+        Md3Theme.rebuild(
+            colorsCount,
+            seed,
+            currentTheme.isDark(),
+            ThemeColors::stringKeyToInt,
+            key -> getColor(key, null, true)
+        );
+        final int[] overrides = Md3Theme.overrides();
+        for (int i = 0; i < overrides.length; i++) {
+            if (overrides[i] != 0) {
+                currentColors.put(i, overrides[i]);
+            }
+        }
     }
 
     public static boolean hasHue(int color) {
@@ -8996,6 +9048,10 @@ public class Theme {
             if (index >= 0) {
                 return animatingColors.valueAt(index);
             }
+        }
+        final int md3Color = Md3Theme.overrideFor(key);
+        if (md3Color != 0) {
+            return md3Color;
         }
         if (serviceBitmapShader != null && (key_chat_serviceText == key || key_chat_serviceLink == key || key_chat_serviceIcon == key
                 || key_chat_stickerReplyLine == key || key_chat_stickerReplyNameText == key || key_chat_stickerReplyMessageText == key)) {

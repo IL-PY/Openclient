@@ -2457,6 +2457,9 @@
     <string name="SetColor">Set a color</string>
     <string name="MessagesSettings">Messages</string>
     <string name="SendByEnter">Send by Enter</string>
+    <string name="MaterialDesign3Header">Material Design 3</string>
+    <string name="MaterialDesign3">Material Design 3</string>
+    <string name="MaterialDesign3Info">Material You color scheme generated from the current accent: tonal surfaces, role-based text and container bubbles. Turn off to return to the classic theme.</string>
     <string name="Events">Events</string>
     <string name="ContactJoined">Contact joined Telegram</string>
     <string name="PinnedMessages">Pinned Messages</string>
