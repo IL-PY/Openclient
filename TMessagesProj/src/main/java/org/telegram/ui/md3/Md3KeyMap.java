@@ -52,7 +52,7 @@ public final class Md3KeyMap {
             "chat_emojiPanelBackground");
         md3(entries, Md3ColorScheme.SURFACE_CONTAINER_HIGH,
             "chat_inBubble", "graySection", "actionBarDefaultSubmenuBackground", "dialogBackground",
-            "dialogSearchBackground", "chats_actionBackground", "chats_archiveBackground",
+            "dialogSearchBackground", "chats_archiveBackground",
             "chat_botKeyboardButtonBackground", "chat_goDownButton", "chat_topPanelBackground",
             "stickers_menu", "chat_emojiSearchBackground");
         md3(entries, Md3ColorScheme.SURFACE_CONTAINER_HIGHEST,
@@ -148,11 +148,11 @@ public final class Md3KeyMap {
 
         // Outgoing message: MD3 primary container with high-contrast content.
         md3(entries, Md3ColorScheme.PRIMARY_CONTAINER,
-            "chat_outBubble", "chat_outBubbleSelected", "chat_outBubbleGradient", "chat_outBubbleGradient2",
+            "chats_actionBackground", "chat_outBubble", "chat_outBubbleSelected", "chat_outBubbleGradient", "chat_outBubbleGradient2",
             "chat_outBubbleGradient3", "chat_outBubbleGradientAnimated", "chat_outCodeBackground",
             "chat_outTableBackground");
         md3(entries, Md3ColorScheme.ON_PRIMARY_CONTAINER,
-            "chat_messageTextOut", "chat_outTimeText", "chat_outTimeSelectedText", "chat_outReplyLine",
+            "chats_actionIcon", "chat_messageTextOut", "chat_outTimeText", "chat_outTimeSelectedText", "chat_outReplyLine",
             "chat_outReplyLine2", "chat_outReplyNameText", "chat_outReplyMessageText",
             "chat_outReplyMediaMessageText", "chat_outReplyMediaMessageSelectedText",
             "chat_outForwardedNameText", "chat_outViaBotNameText", "chat_outAdminText",
@@ -196,9 +196,9 @@ public final class Md3KeyMap {
 
         // Inverse surfaces: hints, undo bars.
         md3(entries, Md3ColorScheme.INVERSE_SURFACE,
-            "chat_gifSaveHintBackground", "undo_background", "chat_mediaTimeBackground");
+            "chat_gifSaveHintBackground", "undo_background");
         md3(entries, Md3ColorScheme.INVERSE_ON_SURFACE,
-            "chat_gifSaveHintText", "undo_infoColor", "chat_mediaTimeText");
+            "chat_gifSaveHintText", "undo_infoColor");
 
         // Tonal containers for chips and controls.
         md3(entries, Md3ColorScheme.SECONDARY_CONTAINER);
@@ -213,6 +213,10 @@ public final class Md3KeyMap {
             "featuredStickers_addButtonPressed", "profile_actionPressedBackground", "stickers_menuSelector",
             "switchTrackBlueSelector", "switchTrackBlueSelectorChecked", "switchTrackChecked",
             "switch2TrackChecked", "profile_tabSelector", "statisticChartRipple");
+        alpha(entries, Md3ColorScheme.INVERSE_SURFACE,
+            "chat_mediaTimeBackground");
+        alpha(entries, Md3ColorScheme.INVERSE_ON_SURFACE,
+            "chat_mediaTimeText");
         alpha(entries, Md3ColorScheme.ON_SURFACE,
             "chat_inBubbleSelectedOverlay", "actionBarDefaultSelector", "actionBarDefaultArchivedSelector", "chat_serviceText");
         alpha(entries, Md3ColorScheme.ON_PRIMARY_CONTAINER,

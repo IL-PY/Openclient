@@ -73,7 +73,7 @@ Consequences:
 
 ## Key map policy
 
-382 keys are mapped. Each entry is `name → role` with an alpha flag:
+383 keys are mapped. Each entry is `name → role` with an alpha flag:
 
 * surfaces: `windowBackgroundWhite → surface`, `actionBarDefault → surfaceContainer`,
   `graySection → surfaceContainerHigh`;
